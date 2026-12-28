@@ -16,6 +16,13 @@ export default function InquiryModal({ isOpen, onClose, initialType }) {
   const [error, setError] = useState('');
   const [docketRef, setDocketRef] = useState('');
 
+  // Sync inquiry type whenever the modal opens with a new initialType
+  useEffect(() => {
+    if (isOpen && initialType) {
+      setFormData((prev) => ({ ...prev, type: initialType }));
+    }
+  }, [isOpen, initialType]);
+
   // Prevent background scrolling and support ESC key
   useEffect(() => {
     if (isOpen) {
@@ -158,6 +165,7 @@ export default function InquiryModal({ isOpen, onClose, initialType }) {
                     <label>Full Name *</label>
                     <input 
                       type="text" 
+                      autoComplete="name"
                       required 
                       placeholder="Enter your full name"
                       value={formData.name}
@@ -170,6 +178,7 @@ export default function InquiryModal({ isOpen, onClose, initialType }) {
                       <label>Phone Number *</label>
                       <input 
                         type="tel" 
+                        autoComplete="tel"
                         required 
                         placeholder="+91 98765 43210"
                         value={formData.phone}
@@ -181,6 +190,7 @@ export default function InquiryModal({ isOpen, onClose, initialType }) {
                       <label>Email Address</label>
                       <input 
                         type="email" 
+                        autoComplete="email"
                         placeholder="your.email@example.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -188,7 +198,7 @@ export default function InquiryModal({ isOpen, onClose, initialType }) {
                     </div>
                   </div>
 
-                  <div className="form-row-2">
+                  <div className="form-row-2 form-row-category">
                     <div className="form-group">
                       <label>Inquiry Category *</label>
                       <select 

@@ -1,135 +1,110 @@
-.three-pillars-section {
-  background: linear-gradient(180deg, #f9fafb 0%, #f4f6f9 100%);
-  padding-top: 80px;
-  padding-bottom: 85px;
-  position: relative;
-}
+/* Three Pillars — Exact "Human Rights Red" .rt-programs cards */
 
-.pillars-grid {
-  display: grid;
+.rt-programs {
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  margin-top: 40px;
 }
 
-.pillar-card {
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-  color: #ffffff;
+.rt-prog {
   display: flex;
   flex-direction: column;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+  padding: 0;
+  border-top: 4px solid var(--rt-maroon);
 }
 
-.pillar-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
-}
-
-.pillar-img-wrap {
+.rt-prog-media {
   position: relative;
-  width: 100%;
-  height: 220px;
-  overflow: hidden;
+  height: 195px;
+  overflow: visible;
+  background: var(--rt-pink-light);
 }
 
-.pillar-img {
+.rt-prog-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   transition: transform 0.6s ease;
 }
 
-.pillar-card:hover .pillar-img {
-  transform: scale(1.08);
+.rt-prog:hover .rt-prog-media img {
+  transform: scale(1.06);
 }
 
-.pillar-img-overlay {
+/* Circular Icon Chip matching reference .rt-prog .ic */
+.rt-prog .ic {
   position: absolute;
-  inset: 0;
-  opacity: 0.35;
-  transition: opacity 0.3s ease;
+  left: 24px;
+  bottom: -26px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--rt-pink-light);
+  color: var(--rt-red);
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s ease, color 0.3s ease;
+  z-index: 2;
 }
 
-.pillar-card:hover .pillar-img-overlay {
-  opacity: 0.15;
+.rt-prog:hover .ic {
+  transform: rotate(-8deg) scale(1.1);
+  background: var(--rt-red);
+  color: #ffffff;
 }
 
-.pillar-content {
-  padding: 32px 28px 28px;
-  flex: 1;
+.rt-prog-body {
+  padding: 40px 26px 26px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-}
-
-.pillar-title {
-  font-size: 28px;
-  color: #ffffff;
-  margin-bottom: 12px;
-  line-height: 1.2;
-}
-
-.pillar-title a {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-.pillar-title a:hover {
-  text-decoration: underline;
-}
-
-.pillar-desc {
-  font-size: 16px;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.92);
-  margin-bottom: 24px;
   flex: 1;
 }
 
-.pillar-action {
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
+.rt-prog h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: var(--rt-ink);
 }
 
-.pillar-know-more {
+.rt-prog h3 a:hover {
+  color: var(--rt-red);
+}
+
+.rt-prog p {
+  color: var(--rt-muted);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.rt-prog-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: 0.8px;
+  gap: 6px;
+  font-family: var(--rt-body);
+  font-weight: 800;
+  font-size: 0.84rem;
   text-transform: uppercase;
-  text-decoration: none;
-  transition: all 0.2s ease;
+  letter-spacing: 0.06em;
+  color: var(--rt-red);
+  transition: gap 0.2s ease, color 0.2s ease;
 }
 
-.pillar-know-more:hover {
-  color: var(--color-gold-accent);
-  transform: translateX(4px);
+.rt-prog-link:hover {
+  color: var(--rt-red-dark);
+  gap: 10px;
 }
 
 @media (max-width: 991px) {
-  .pillars-grid {
+  .rt-programs {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 767px) {
-  .pillars-grid {
+@media (max-width: 640px) {
+  .rt-programs {
     grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .pillar-img-wrap {
-    height: 190px;
-  }
-  .pillar-content {
-    padding: 24px 20px;
-  }
-  .pillar-title {
-    font-size: 24px;
   }
 }

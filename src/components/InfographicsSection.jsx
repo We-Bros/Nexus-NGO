@@ -1,116 +1,119 @@
 import React from 'react';
-import { Maximize2, CheckCircle } from 'lucide-react';
+import { Maximize2, CheckCircle, BookOpen, Scale } from 'lucide-react';
 import './InfographicsSection.css';
 
 export default function InfographicsSection({ infographics = [], onOpenLightbox }) {
   const coreValues = [
-    { title: "Respect", desc: "For human life and intrinsic personal dignity" },
-    { title: "Equality", desc: "Non-discrimination under the law for all citizens" },
-    { title: "Freedom", desc: "Liberty of expression, conscience, and movement" },
-    { title: "Dignity", desc: "Protection from oppression and economic vulnerability" },
-    { title: "A Better Tomorrow", desc: "Building sustainable and peaceful communities" }
+    { title: 'Respect', desc: 'For human life and intrinsic personal dignity' },
+    { title: 'Equality', desc: 'Non-discrimination under the law for all citizens' },
+    { title: 'Freedom', desc: 'Liberty of expression, conscience, and movement' },
+    { title: 'Dignity', desc: 'Protection from oppression and economic vulnerability' },
+    { title: 'A Better Tomorrow', desc: 'Building sustainable and peaceful communities' }
   ];
 
   const keyRights = [
-    "Right to life, liberty and security",
-    "Right to equality and non-discrimination",
-    "Right to education and personal development",
-    "Right to freedom of thought, conscience and religion",
-    "Right to work, fair wages and safe conditions",
-    "Right to health, sanitation and a clean environment",
-    "Right to a fair public trial and legal assistance",
-    "Right to participate in cultural and civic life"
+    'Right to life, liberty and security',
+    'Right to equality and non-discrimination',
+    'Right to education and personal development',
+    'Right to freedom of thought, conscience and religion',
+    'Right to work, fair wages and safe conditions',
+    'Right to health, sanitation and a clean environment',
+    'Right to a fair public trial and legal assistance',
+    'Right to participate in cultural and civic life'
   ];
 
   return (
-    <section className="infographics-section section-padding" id="infographics">
-      <div className="container">
-        <div className="section-title">
-          <span className="section-badge">CONSTITUTIONAL CHARTER</span>
+    <section className="rt-sec rt-tint" id="infographics">
+      <div className="rt-wrap">
+        <div className="rt-center rt-sec-head rv">
+          <span className="rt-eyebrow">CONSTITUTIONAL CHARTER</span>
           <h2>Human Rights Core Framework</h2>
-          <p>
+          <p className="rt-lead">
             Official educational infographics and constitutional rights charters of Nexus Human Rights Council of India.
           </p>
         </div>
 
-        {/* 2-Poster Educational Gallery Grid */}
+        {/* 2-Poster Gallery styled like reference .rt-news-card */}
         {infographics.length > 0 && (
-          <div className="infographics-gallery-grid-2">
-            {infographics.map((item) => (
-              <div 
-                key={item.id} 
-                className="infographic-visual-card"
+          <div className="rt-grid rt-poster-grid">
+            {infographics.map((item, idx) => (
+              <div
+                key={item.id}
+                className="rt-card rt-news-card rt-poster-card rv"
+                style={{ '--rv-d': `${idx * 0.1}s` }}
                 onClick={() => onOpenLightbox(item.image, item.title, item.subtitle)}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
                     onOpenLightbox(item.image, item.title, item.subtitle);
                   }
                 }}
               >
-                <div className="info-card-image-wrap">
-                  <img 
-                    src={item.image} 
-                    alt={item.title} 
-                    className="info-card-img" 
-                    loading="lazy"
-                  />
-                  <div className="info-card-hover-overlay">
-                    <div className="maximize-badge">
-                      <Maximize2 size={18} />
+                <div className="rt-poster-img-wrap">
+                  <img src={item.image} alt={item.title} loading="lazy" />
+                  <div className="rt-poster-overlay">
+                    <span className="rt-btn rt-btn-red rt-poster-zoom-btn">
+                      <Maximize2 size={15} />
                       <span>Click to Enlarge Poster</span>
-                    </div>
+                    </span>
                   </div>
                 </div>
-
-                <div className="info-card-caption">
-                  <h4 className="info-card-title">{item.title}</h4>
-                  <p className="info-card-subtitle">{item.subtitle}</p>
-                  <span className="info-preview-snippet">{item.previewText}</span>
+                <div className="body">
+                  <div className="date">OFFICIAL CHARTER POSTER</div>
+                  <h3>{item.title}</h3>
+                  <p className="rt-poster-sub">{item.subtitle}</p>
+                  <p className="rt-poster-preview">{item.previewText}</p>
                 </div>
               </div>
             ))}
           </div>
         )}
 
-        {/* Values & Rights Highlights Row */}
-        <div className="framework-breakdown-row">
-          {/* Left: 5 Core Values */}
-          <div className="framework-col-left">
-            <h3 className="framework-heading">Core Values</h3>
-            <p className="framework-subtext">Fundamental pillars guiding every intervention and legal advocacy effort.</p>
-            <div className="values-list">
+        {/* Core Values (styled like reference .rt-notices) + Universal Rights */}
+        <div className="rt-grid rt-framework-split" id="values">
+          {/* Left: Core Values Notice-Board style */}
+          <div className="rt-card rt-notices rv">
+            <h3>
+              <Scale size={18} />
+              <span>Core Values</span>
+            </h3>
+            <ul>
               {coreValues.map((v, idx) => (
-                <div key={idx} className="value-item">
-                  <div className="value-num">{idx + 1}</div>
-                  <div>
-                    <h5 className="value-name">{v.title}</h5>
-                    <p className="value-desc">{v.desc}</p>
-                  </div>
-                </div>
+                <li key={idx}>
+                  <small>PILLAR {idx + 1}</small>
+                  <b>{v.title}</b>
+                  <p>{v.desc}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Right: Examples of Guaranteed Human Rights */}
-          <div className="framework-col-right">
-            <h3 className="framework-heading">Universal Human Rights Examples</h3>
-            <p className="framework-subtext">Universal, Inalienable, Indivisible, and Interdependent rights for everyone.</p>
-            <div className="rights-checklist-grid">
-              {keyRights.map((right, idx) => (
-                <div key={idx} className="right-check-item">
-                  <CheckCircle size={17} className="check-icon" />
-                  <span>{right}</span>
-                </div>
-              ))}
+          {/* Right: Universal Human Rights Examples + UN Quote Box */}
+          <div className="rt-card rt-rights-panel rv" style={{ '--rv-d': '0.1s' }}>
+            <div className="rt-rights-header">
+              <BookOpen size={18} />
+              <span>Universal Human Rights Examples</span>
             </div>
-            
-            <div className="un-quote-box">
-              <p className="un-quote-text">
-                “Human rights are not a privilege, they are a birthright.”
+            <div className="rt-rights-body">
+              <p className="rt-rights-subtext">
+                Universal, Inalienable, Indivisible, and Interdependent rights for everyone.
               </p>
-              <span className="un-quote-source">— United Nations Universal Declaration</span>
+
+              <div className="rt-rights-grid">
+                {keyRights.map((right, idx) => (
+                  <div key={idx} className="rt-right-item">
+                    <CheckCircle size={17} className="rt-right-check" />
+                    <span>{right}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rt-un-quote">
+                <p>“Human rights are not a privilege, they are a birthright.”</p>
+                <span>— United Nations Universal Declaration</span>
+              </div>
             </div>
           </div>
         </div>

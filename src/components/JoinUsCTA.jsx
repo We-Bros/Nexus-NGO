@@ -1,33 +1,55 @@
 import React from 'react';
-import { ArrowRight, Sparkles, UserPlus } from 'lucide-react';
+import { UserPlus, Sparkles, Award } from 'lucide-react';
 import './JoinUsCTA.css';
 
-export default function JoinUsCTA({ joinUs, onOpenInquiry }) {
-  return (
-    <section className="join-us-section section-boundary" id="join-us">
-      <div className="container text-center">
-        <div className="join-us-inner">
-          <span className="join-us-pill">GET INVOLVED</span>
-          <h2 className="join-us-title">{joinUs.heading}</h2>
-          <p className="join-us-subtitle">{joinUs.subheading}</p>
+export default function JoinUsCTA({ joinUs, org, onOpenInquiry }) {
+  const credentials = [
+    `Reg. No: ${org?.registrationNo || 'U88900UP2026NPL250995'}`,
+    `Est. ${org?.established || '2018'}`,
+    'Equal Rights',
+    'Dignity for All',
+    'A Better Tomorrow'
+  ];
 
-          <div className="join-us-buttons-row">
-            <button 
-              className="join-btn-primary"
-              onClick={() => onOpenInquiry('Join Our Team')}
+  return (
+    <section className="rt-sec" id="join-us">
+      <div className="rt-wrap">
+        <div className="rt-join rv">
+          <div className="rt-join-text">
+            <span className="rt-join-eyebrow">GET INVOLVED</span>
+            <h2>{joinUs.heading}</h2>
+            <p>{joinUs.subheading}</p>
+          </div>
+
+          <div className="rt-join-actions">
+            <button
+              type="button"
+              className="rt-btn rt-btn-light"
+              onClick={() => onOpenInquiry('Join Our Team / Volunteer')}
             >
-              <UserPlus size={18} />
+              <UserPlus size={17} />
               <span>JOIN OUR TEAM</span>
             </button>
 
-            <button 
-              className="join-btn-fellowship"
-              onClick={() => onOpenInquiry('Fellowship 2026')}
+            <button
+              type="button"
+              className="rt-btn rt-btn-red"
+              onClick={() => onOpenInquiry('Human Rights Fellowship')}
             >
-              <Sparkles size={18} />
+              <Sparkles size={17} />
               <span>JOIN OUR FELLOWSHIP</span>
             </button>
           </div>
+        </div>
+
+        {/* Dashed Credential Strip matching reference .rt-certs */}
+        <div className="rt-certs rv" style={{ '--rv-d': '0.1s' }}>
+          {credentials.map((label, idx) => (
+            <span key={idx}>
+              <Award size={15} />
+              {label}
+            </span>
+          ))}
         </div>
       </div>
     </section>

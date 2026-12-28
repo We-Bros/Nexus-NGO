@@ -1,116 +1,110 @@
-.join-us-section {
-  background: var(--color-deep-navy);
-  background: linear-gradient(135deg, #173d6c 0%, #0f2444 100%);
-  padding: 80px 0;
-  color: #ffffff;
+/* Join Us CTA + Credentials — Exact "Human Rights Red" .rt-join & .rt-certs */
+
+.rt-join {
   position: relative;
   overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  background: var(--rt-ink);
+  color: #ffffff;
+  padding: 44px 48px;
+  border-radius: 4px;
 }
 
-.join-us-section::before {
+.rt-join::before {
   content: "";
   position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(211, 175, 69, 0.12) 0%, transparent 70%);
+  width: 380px;
+  height: 380px;
   border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 16, 46, 0.45), transparent 70%);
+  top: -160px;
+  left: -120px;
+  z-index: -1;
+  animation: rtGlow 9s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-.join-us-inner {
-  position: relative;
-  z-index: 5;
-  max-width: 800px;
-  margin: 0 auto;
+.rt-join-text {
+  max-width: 580px;
 }
 
-.join-us-pill {
+.rt-join-eyebrow {
   display: inline-block;
-  font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 0.74rem;
   font-weight: 800;
-  letter-spacing: 2px;
-  color: var(--color-gold-accent);
-  background: rgba(211, 175, 69, 0.15);
-  padding: 4px 14px;
-  border-radius: var(--radius-full);
-  margin-bottom: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rt-pink-bright);
+  margin-bottom: 6px;
 }
 
-.join-us-title {
-  font-size: 42px;
+.rt-join h2 {
   color: #ffffff;
-  margin-bottom: 14px;
+  font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+  margin: 0 0 8px;
 }
 
-.join-us-subtitle {
-  font-size: 18px;
-  color: rgba(255, 255, 255, 0.85);
-  margin-bottom: 40px;
-  line-height: 1.6;
+.rt-join p {
+  margin: 0;
+  opacity: 0.86;
+  font-size: 1.02rem;
 }
 
-.join-us-buttons-row {
+.rt-join-actions {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
   flex-wrap: wrap;
+  gap: 12px;
 }
 
-.join-btn-primary {
+/* Dashed Credentials Strip (.rt-certs) */
+.rt-certs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.rt-certs span {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: var(--color-terracotta);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 1px;
-  padding: 16px 36px;
-  border-radius: var(--radius-sm);
-  transition: all 0.3s ease;
-  box-shadow: 0 6px 20px rgba(172, 51, 0, 0.4);
-}
-
-.join-btn-primary:hover {
-  background: var(--color-gold-accent);
-  color: var(--color-navy-dark);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(211, 175, 69, 0.4);
-}
-
-.join-btn-fellowship {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: transparent;
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 1px;
-  padding: 14px 34px;
-  border-radius: var(--radius-sm);
-  border: 2px solid #ffffff;
-  transition: all 0.3s ease;
-}
-
-.join-btn-fellowship:hover {
+  gap: 7px;
+  padding: 12px 20px;
+  border: 1px dashed var(--rt-border-dash);
   background: #ffffff;
-  color: var(--color-primary-navy);
-  transform: translateY(-3px);
+  font-weight: 800;
+  color: var(--rt-muted);
+  font-size: 0.88rem;
+  border-radius: 2px;
+  transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
-@media (max-width: 600px) {
-  .join-us-title {
-    font-size: 30px;
+.rt-certs span:hover {
+  transform: translateY(-3px);
+  border-color: var(--rt-red);
+  color: var(--rt-ink);
+}
+
+.rt-certs span svg {
+  color: var(--rt-red);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .rt-join {
+    padding: 30px 22px;
   }
-  .join-btn-primary, .join-btn-fellowship {
+
+  .rt-join-actions {
     width: 100%;
-    justify-content: center;
+  }
+
+  .rt-join-actions .rt-btn {
+    flex: 1 1 100%;
   }
 }

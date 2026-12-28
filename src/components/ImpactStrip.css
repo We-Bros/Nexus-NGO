@@ -1,0 +1,39 @@
+/* Impact Strip — Exact "Human Rights Red" .rt-impact band */
+
+.rt-impact {
+  background: var(--rt-red);
+  color: #ffffff;
+}
+
+.rt-impact .rt-wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 30px 0;
+  text-align: center;
+}
+
+.rt-impact b {
+  display: block;
+  font-family: var(--rt-head);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.rt-impact span {
+  display: block;
+  font-size: 0.88rem;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .rt-impact .rt-wrap {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 12px;
+    padding: 24px 0;
+  }
+}

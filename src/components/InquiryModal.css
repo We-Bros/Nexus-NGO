@@ -1,39 +1,37 @@
+/* Inquiry Modal — "Human Rights Red" Theme */
+
 .inquiry-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(11, 29, 58, 0.88);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  z-index: 2700;
+  background: rgba(29, 29, 31, 0.85);
+  backdrop-filter: blur(6px);
+  z-index: 2150;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  animation: fadeIn 0.25s ease;
+  padding: 18px;
 }
 
 .inquiry-modal-dialog {
-  position: relative;
-  width: 100%;
-  max-width: 920px;
-  max-height: 90dvh;
+  width: min(940px, 100%);
+  max-height: 92vh;
   background: #ffffff;
-  border-radius: var(--radius-lg);
+  border-top: 4px solid var(--rt-red);
+  border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
 }
 
-/* Modal Top Header Bar */
 .inquiry-modal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 24px;
-  background: #15325b;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  z-index: 20;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--rt-ink);
+  color: #ffffff;
   flex-shrink: 0;
 }
 
@@ -43,147 +41,144 @@
 }
 
 .modal-header-badge {
-  font-family: var(--font-sans);
-  font-size: 10px;
+  font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: 1.5px;
-  color: var(--color-gold-accent);
+  letter-spacing: 0.14em;
+  color: var(--rt-pink-bright);
+  text-transform: uppercase;
 }
 
 .modal-header-title {
-  font-size: 16px;
+  font-family: var(--rt-head);
+  font-size: 1.15rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: #ffffff;
 }
 
-/* Prominent Close Button */
 .inquiry-close-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 6px 14px;
-  border-radius: var(--radius-full);
-  background: rgba(255, 255, 255, 0.15);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  font-family: var(--font-sans);
-  font-size: 13px;
   font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  touch-action: manipulation;
+  font-size: 0.84rem;
+  transition: background 0.2s ease;
 }
 
 .inquiry-close-btn:hover {
-  background: var(--color-terracotta);
-  border-color: var(--color-terracotta);
-  color: #ffffff;
-  transform: scale(1.03);
+  background: var(--rt-red);
 }
 
-.close-btn-label {
-  display: inline;
-}
-
-/* Scrollable Body */
 .inquiry-modal-scrollable {
-  flex: 1;
   overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+  flex: 1;
 }
 
 .inquiry-form-layout {
   display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  min-height: 100%;
+  grid-template-columns: 0.9fr 1.3fr;
 }
 
 .inquiry-sidebar {
-  background: var(--color-primary-navy);
-  color: #ffffff;
-  padding: 40px 32px;
-  display: flex;
-  flex-direction: column;
+  background: var(--rt-tint);
+  border-right: 1px solid var(--rt-line);
+  padding: 28px 24px;
 }
 
 .inquiry-badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--color-gold-accent);
-  font-family: var(--font-sans);
-  font-size: 11px;
+  gap: 6px;
+  font-size: 0.74rem;
   font-weight: 800;
-  letter-spacing: 1px;
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  margin-bottom: 18px;
-  width: fit-content;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rt-red);
+  margin-bottom: 10px;
 }
 
 .inquiry-sidebar h3 {
-  font-size: 25px;
-  color: #ffffff;
-  margin-bottom: 12px;
-  line-height: 1.25;
+  font-size: 1.45rem;
+  color: var(--rt-ink);
+  margin-bottom: 10px;
 }
 
-.inquiry-sidebar p {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
+.inquiry-sidebar > p {
+  font-size: 0.92rem;
+  color: var(--rt-muted);
+  margin-bottom: 22px;
   line-height: 1.6;
-  margin-bottom: 28px;
 }
 
 .inquiry-office-info {
-  margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 13px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  font-size: 13px;
+  gap: 14px;
 }
 
 .info-row {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.info-row a:hover {
-  text-decoration: underline;
-}
-
-.reg-no-row {
-  color: var(--color-gold-accent);
+  font-size: 0.88rem;
+  color: var(--rt-ink);
+  line-height: 1.45;
 }
 
 .info-icon {
-  color: var(--color-gold-accent);
+  color: var(--rt-red);
   flex-shrink: 0;
   margin-top: 2px;
 }
 
+.reg-no-row {
+  padding-top: 10px;
+  border-top: 1px solid var(--rt-line);
+}
+
 .inquiry-form-container {
-  padding: 40px 36px;
-  background: #ffffff;
+  padding: 28px 26px;
 }
 
 .inquiry-form-container h4 {
-  font-size: 23px;
-  color: var(--color-primary-navy);
-  margin-bottom: 20px;
+  font-size: 1.3rem;
+  color: var(--rt-ink);
+  margin-bottom: 18px;
+}
+
+.inquiry-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--rt-pink-light);
+  border: 1px solid rgba(200, 16, 46, 0.35);
+  color: var(--rt-red-dark);
+  border-radius: 2px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 14px;
 }
 
 .inquiry-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-row-category {
+  grid-template-columns: 1.35fr 0.85fr;
 }
 
 .form-group {
@@ -193,237 +188,167 @@
 }
 
 .form-group label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-text-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--rt-ink);
 }
 
 .form-group input,
 .form-group select,
 .form-group textarea {
-  padding: 12px 14px;
-  border: 1px solid #d1d5db;
-  border-radius: var(--radius-sm);
-  font-family: inherit;
-  font-size: 14px;
-  color: var(--color-text-dark);
-  transition: all 0.2s ease;
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--rt-line);
+  border-radius: var(--rt-r);
+  font-family: var(--rt-body);
+  font-size: 0.92rem;
+  color: var(--rt-ink);
   background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: var(--color-primary-navy);
-  box-shadow: 0 0 0 3px rgba(28, 62, 112, 0.15);
+  border-color: var(--rt-red);
+  box-shadow: 0 0 0 0.2rem rgba(200, 16, 46, 0.15);
 }
 
-.form-row-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-/* Action Buttons */
 .inquiry-actions-row {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 .inquiry-cancel-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 13px 22px;
-  border-radius: var(--radius-sm);
-  background: #f1f5f9;
-  color: #475569;
-  border: 1px solid #cbd5e1;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 14.5px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  touch-action: manipulation;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 2px solid var(--rt-line);
+  color: var(--rt-muted);
+  font-weight: 700;
+  font-size: 0.88rem;
+  background: #ffffff;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .inquiry-cancel-btn:hover {
-  background: #e2e8f0;
-  color: #1e293b;
+  border-color: var(--rt-ink);
+  color: var(--rt-ink);
 }
 
 .inquiry-submit-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: var(--color-terracotta);
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: var(--rt-red);
   color: #ffffff;
-  border: none;
-  padding: 13px 30px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-sans);
-  font-weight: 700;
-  font-size: 15px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(172, 51, 0, 0.25);
-  touch-action: manipulation;
+  font-weight: 800;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, transform 0.15s ease;
 }
 
-.inquiry-submit-btn:hover {
-  background: #902b00;
+.inquiry-submit-btn:hover:not(:disabled) {
+  background: var(--rt-red-dark);
   transform: translateY(-1px);
-}
-
-/* Success Screen */
-.inquiry-success-box {
-  padding: 60px 36px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.success-check-icon {
-  color: #10b981;
-  margin-bottom: 20px;
-}
-
-.inquiry-success-box h3 {
-  font-size: 28px;
-  color: var(--color-primary-navy);
-  margin-bottom: 8px;
-}
-
-.success-reference {
-  font-size: 14.5px;
-  color: var(--color-terracotta);
-  margin-bottom: 16px;
-}
-
-.success-message {
-  font-size: 15.5px;
-  color: #4a5568;
-  max-width: 520px;
-  margin: 0 auto 32px;
-  line-height: 1.6;
-}
-
-.inquiry-done-btn {
-  background: var(--color-primary-navy);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-weight: 700;
-  padding: 12px 32px;
-  border-radius: var(--radius-sm);
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.inquiry-done-btn:hover {
-  background: var(--color-terracotta);
-}
-
-/* Error Banner */
-.inquiry-error-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  background: #fff5f5;
-  border: 1px solid #feb2b2;
-  border-left: 4px solid #e53e3e;
-  color: #c53030;
-  padding: 12px 16px;
-  border-radius: var(--radius-sm);
-  font-size: 13.5px;
-  line-height: 1.5;
-  margin-bottom: 8px;
-  animation: fadeIn 0.3s ease;
-}
-
-.inquiry-spinner {
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
 }
 
 .inquiry-submit-btn:disabled {
   opacity: 0.7;
   cursor: not-allowed;
-  transform: none;
 }
 
-/* ──────────────────────────────────────────────
-   Responsive: Mobile & Android Optimizations
-   ────────────────────────────────────────────── */
+.inquiry-spinner {
+  animation: inqSpin 0.9s linear infinite;
+}
+
+@keyframes inqSpin {
+  to { transform: rotate(360deg); }
+}
+
+.inquiry-success-box {
+  padding: 48px 28px;
+  text-align: center;
+}
+
+.success-check-icon {
+  color: var(--rt-red);
+  margin: 0 auto 14px;
+}
+
+.inquiry-success-box h3 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.success-reference {
+  display: inline-block;
+  padding: 5px 16px;
+  background: var(--rt-pink-light);
+  color: var(--rt-red);
+  font-weight: 700;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.success-message {
+  color: var(--rt-muted);
+  max-width: 480px;
+  margin: 0 auto 24px;
+  font-size: 0.96rem;
+}
+
+.inquiry-done-btn {
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--rt-red);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.inquiry-done-btn:hover {
+  background: var(--rt-red-dark);
+}
+
 @media (max-width: 767px) {
-  .inquiry-modal-overlay {
-    padding: 0;
-    align-items: flex-end;
-  }
-
-  .inquiry-modal-dialog {
-    max-height: 94dvh;
-    border-radius: 18px 18px 0 0;
-    width: 100%;
-  }
-
-  .inquiry-modal-header {
-    padding: 12px 18px;
-  }
-
-  .inquiry-close-btn {
-    min-height: 44px;
-    padding: 8px 16px;
-  }
-
   .inquiry-form-layout {
     grid-template-columns: 1fr;
   }
 
   .inquiry-sidebar {
-    padding: 20px 18px;
-    order: 2; /* Move sidebar below form on mobile so user lands on the inputs immediately! */
-  }
-
-  .inquiry-sidebar h3 {
-    font-size: 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rt-line);
+    padding: 20px;
   }
 
   .inquiry-form-container {
-    padding: 22px 18px;
-    order: 1;
+    padding: 20px;
   }
 
-  .inquiry-form-container h4 {
-    font-size: 20px;
-    margin-bottom: 16px;
-  }
-
-  .form-row-2 {
+  .form-row-2,
+  .form-row-category {
     grid-template-columns: 1fr;
-    gap: 14px;
   }
 
   .inquiry-actions-row {
     flex-direction: column-reverse;
-    gap: 10px;
   }
 
   .inquiry-cancel-btn,
   .inquiry-submit-btn {
     width: 100%;
-    min-height: 48px;
-    font-size: 15px;
+    justify-content: center;
+  }
+
+  .close-btn-label {
+    display: none;
   }
 }

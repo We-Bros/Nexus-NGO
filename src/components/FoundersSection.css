@@ -1,148 +1,100 @@
-/* ==========================================================================
-   FOUNDERS SECTION — Minimalist Initial-Avatar Cards
-   ========================================================================== */
+/* Founders — Exact "Human Rights Red" .rt-plans card architecture */
 
-.founders-section {
-  background: linear-gradient(180deg, #f4f6f9 0%, #ffffff 100%);
-  position: relative;
+.rt-plans {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 40px;
 }
 
-.founders-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 36px;
-  max-width: 960px;
-  margin: 0 auto;
+.rt-plans > .rt-plan {
+  flex: 0 1 calc((100% - 48px) / 3);
+  min-width: 260px;
 }
 
-/* Card */
-.founder-card {
-  background: #ffffff;
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(28, 62, 112, 0.08);
-  padding: 48px 32px 40px;
+.rt-plan {
+  padding: 28px 24px 30px;
   text-align: center;
-  box-shadow: 0 4px 20px -2px rgba(28, 62, 112, 0.04);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
-}
-
-.founder-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(28, 62, 112, 0.2);
-  box-shadow: 0 16px 36px -4px rgba(28, 62, 112, 0.12);
-}
-
-/* Initial-Avatar */
-.founder-avatar-wrapper {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 28px;
-}
-
-.founder-initials-circle {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
-  transition: transform 0.3s ease;
-}
-
-.founder-card:hover .founder-initials-circle {
-  transform: scale(1.06);
-}
-
-.founder-initials-text {
-  font-family: var(--font-serif);
-  font-size: 28px;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 2px;
-  user-select: none;
-}
-
-/* Info Body */
-.founder-info-body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  border-top: 4px solid var(--rt-maroon);
 }
 
-.founder-name {
-  font-family: var(--font-serif);
-  font-size: 20px;
+.rt-plan .ic {
+  color: var(--rt-gold);
+  margin-bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rt-plan:hover .ic {
+  animation: rtBounce 0.6s ease;
+}
+
+.rt-founder-monogram {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: var(--rt-pink-light);
+  color: var(--rt-red);
+  border: 2px solid var(--rt-red);
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.rt-plan:hover .rt-founder-monogram {
+  background: var(--rt-red);
+  color: #ffffff;
+}
+
+.rt-founder-monogram span {
+  font-family: var(--rt-head);
+  font-size: 1.7rem;
   font-weight: 700;
-  color: var(--color-text-heading);
+  letter-spacing: 0.04em;
+}
+
+.rt-plan h3 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+  color: var(--rt-ink);
+}
+
+.rt-founder-role {
+  font-family: var(--rt-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--rt-red);
+  margin-bottom: 12px;
+}
+
+.rt-founder-bio {
+  font-size: 0.92rem;
+  color: var(--rt-muted);
+  line-height: 1.6;
   margin: 0;
 }
 
-.founder-role-badge {
-  display: inline-block;
-  padding: 4px 14px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--color-terracotta);
-  background: rgba(172, 51, 0, 0.08);
-  border-radius: var(--radius-full);
+.rt-founders-action {
+  margin-top: 34px;
 }
 
-.founder-bio {
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--color-text-muted);
-  margin-top: 8px;
-  max-width: 280px;
-}
-
-/* Channel Link */
-.founders-channel-link {
-  text-align: center;
-  margin-top: 48px;
-}
-
-.channel-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 32px;
-  background: #ff0000;
-  color: #ffffff;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: 0.5px;
-  border-radius: var(--radius-sm);
-  transition: all 0.3s ease;
-  text-decoration: none;
-}
-
-.channel-btn:hover {
-  background: #cc0000;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.25);
-  color: #ffffff;
-}
-
-/* Responsive */
 @media (max-width: 991px) {
-  .founders-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 28px;
+  .rt-plans > .rt-plan {
+    flex: 0 1 calc((100% - 24px) / 2);
   }
 }
 
-@media (max-width: 600px) {
-  .founders-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    max-width: 360px;
-  }
-  .founder-card {
-    padding: 36px 24px 32px;
+@media (max-width: 640px) {
+  .rt-plans > .rt-plan {
+    flex: 1 1 100%;
+    min-width: 0;
   }
 }

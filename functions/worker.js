@@ -92,21 +92,21 @@ export default {
           const htmlBody = `
             <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff;">
               <!-- Header -->
-              <div style="background: #1c3e70; padding: 24px 32px; border-radius: 8px 8px 0 0;">
+              <div style="background: #c8102e; padding: 24px 32px; border-radius: 4px 4px 0 0;">
                 <h1 style="color: #ffffff; margin: 0; font-size: 20px;">Nexus Human Rights Council of India</h1>
-                <p style="color: #e49728; margin: 4px 0 0; font-size: 13px; letter-spacing: 1px;">NEW INQUIRY NOTIFICATION</p>
+                <p style="color: #fbe9ec; margin: 4px 0 0; font-size: 13px; letter-spacing: 1px;">NEW INQUIRY NOTIFICATION</p>
               </div>
 
               <!-- Body -->
-              <div style="padding: 28px 32px; border: 1px solid #e2e8f0; border-top: none;">
-                <p style="color: #4a5568; font-size: 14px; margin: 0 0 20px;">
-                  A new <strong style="color: #ac3300;">${categoryText}</strong> has been submitted from the website.
+              <div style="padding: 28px 32px; border: 1px solid #e5e5e5; border-top: none;">
+                <p style="color: #5c5c62; font-size: 14px; margin: 0 0 20px;">
+                  A new <strong style="color: #c8102e;">${categoryText}</strong> has been submitted from the website.
                 </p>
 
                 <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-                  <tr style="border-bottom: 1px solid #edf2f7;">
-                    <td style="padding: 12px 0; color: #718096; width: 140px; vertical-align: top;">Docket Ref</td>
-                    <td style="padding: 12px 0; color: #1c3e70; font-weight: 700;">${docketRef}</td>
+                  <tr style="border-bottom: 1px solid #e5e5e5;">
+                    <td style="padding: 12px 0; color: #5c5c62; width: 140px; vertical-align: top;">Docket Ref</td>
+                    <td style="padding: 12px 0; color: #c8102e; font-weight: 700;">${docketRef}</td>
                   </tr>
                   <tr style="border-bottom: 1px solid #edf2f7;">
                     <td style="padding: 12px 0; color: #718096; vertical-align: top;">Full Name</td>

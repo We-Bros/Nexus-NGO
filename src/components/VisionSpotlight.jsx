@@ -1,69 +1,64 @@
 import React from 'react';
-import { ExternalLink, Eye, Compass, Youtube } from 'lucide-react';
+import { Eye, Compass, Youtube, ArrowRight } from 'lucide-react';
 import './VisionSpotlight.css';
 
-export default function VisionSpotlight({ data }) {
+export default function VisionSpotlight({ data, established }) {
   return (
-    <section className="vision-spotlight-section section-boundary" id="scroll-bottom">
-      <div className="container">
-        {/* Top Split: Narrative Left + Video Right */}
-        <div className="spotlight-top-grid">
-          <div className="spotlight-narrative">
-            <span className="section-badge">{data.badge || "OUR CORE MISSION"}</span>
-            <h2 className="spotlight-heading">{data.title}</h2>
-            <div className="spotlight-description">
-              <p>{data.description}</p>
+    <section className="rt-sec" id="scroll-bottom">
+      <div className="rt-wrap rt-grid rt-about">
+        {/* Left: Video Thumbnail Frame with floating Established badge */}
+        <div className="rt-about-img rv rv-left">
+          <a
+            href={data.video.channelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rt-about-video-link"
+          >
+            <img
+              src={data.video.thumbnail}
+              alt="Nexus Human Rights Video Preview"
+            />
+            <div className="rt-about-video-overlay" />
+            <div className="rt-video-play">
+              <Youtube size={28} />
             </div>
-          </div>
-
-          <div className="spotlight-video-col">
-            <a 
-              href={data.video.channelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="video-card-preview"
-            >
-              <img 
-                src={data.video.thumbnail} 
-                alt="Nexus Human Rights Video Preview" 
-                className="video-thumb-img"
-              />
-              <div className="video-thumb-overlay" />
-              
-              <div className="video-play-trigger">
-                <div className="play-circle-btn">
-                  <Youtube size={28} />
-                </div>
-              </div>
-
-              <div className="video-bottom-caption">
-                <span className="video-tag">YOUTUBE CHANNEL</span>
-                <p className="video-title-text">{data.video.title}</p>
-              </div>
-            </a>
+            <div className="rt-video-caption">
+              <span>YOUTUBE CHANNEL</span>
+              <p>{data.video.title}</p>
+            </div>
+          </a>
+          <div className="since">
+            <b>{established || '2018'}</b>
+            Established
           </div>
         </div>
 
-        {/* Bottom Split: Vision Card & Mission Card */}
-        <div className="vision-mission-grid" id="vision">
-          <div className="vm-card vision-card">
-            <div className="vm-header">
-              <div className="vm-icon-box vision-icon">
-                <Eye size={24} />
-              </div>
-              <h3>{data.vision.title}</h3>
+        {/* Right: Eyebrow, Oswald Heading, Lead Copy & Vision/Mission Cards */}
+        <div className="rv rv-right">
+          <span className="rt-eyebrow">{data.badge || 'OUR IMPACT'}</span>
+          <h2 className="rt-about-heading">{data.title}</h2>
+          <p className="rt-lead">{data.description}</p>
+
+          <div className="rt-grid rt-mv" id="vision">
+            <div className="rt-mv-card">
+              <h4>
+                <Eye size={17} /> {data.vision.title}
+              </h4>
+              <p>{data.vision.text}</p>
             </div>
-            <p className="vm-text">{data.vision.text}</p>
+            <div className="rt-mv-card">
+              <h4>
+                <Compass size={17} /> {data.mission.title}
+              </h4>
+              <p>{data.mission.text}</p>
+            </div>
           </div>
 
-          <div className="vm-card mission-card">
-            <div className="vm-header">
-              <div className="vm-icon-box mission-icon">
-                <Compass size={24} />
-              </div>
-              <h3>{data.mission.title}</h3>
-            </div>
-            <p className="vm-text">{data.mission.text}</p>
+          <div className="rt-about-cta">
+            <a href="#our-work" className="rt-btn rt-btn-red">
+              <span>Explore Our Work</span>
+              <ArrowRight size={16} />
+            </a>
           </div>
         </div>
       </div>

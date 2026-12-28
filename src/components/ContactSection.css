@@ -1,0 +1,169 @@
+/* Contact Section — Exact "Human Rights Red" .rt-contact & .rt-form */
+
+.rt-contact {
+  grid-template-columns: 1fr 1.2fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.rt-info h2 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  margin-bottom: 12px;
+}
+
+.rt-contact-intro {
+  color: var(--rt-muted);
+  font-size: 0.98rem;
+  margin-bottom: 24px;
+  max-width: 480px;
+}
+
+.rt-info-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.rt-info-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rt-pink-light);
+  color: var(--rt-red);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.25s ease, color 0.25s ease;
+}
+
+.rt-info-row:hover .rt-info-icon {
+  background: var(--rt-red);
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.rt-info-row small {
+  color: var(--rt-muted);
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.rt-info-row strong {
+  font-size: 0.94rem;
+  color: var(--rt-ink);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.rt-info-row a:hover strong {
+  color: var(--rt-red);
+}
+
+.rt-form-wrap {
+  border-top: 4px solid var(--rt-maroon);
+}
+
+.rt-form {
+  padding: 28px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.rt-form input,
+.rt-form select,
+.rt-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--rt-line);
+  border-radius: var(--rt-r);
+  font-family: var(--rt-body);
+  font-size: 0.94rem;
+  color: var(--rt-ink);
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rt-form input:focus,
+.rt-form select:focus,
+.rt-form textarea:focus {
+  outline: none;
+  border-color: var(--rt-red);
+  box-shadow: 0 0 0 0.2rem rgba(200, 16, 46, 0.15);
+}
+
+.rt-form textarea,
+.rt-form .full {
+  grid-column: 1 / -1;
+}
+
+.rt-form-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--rt-pink-light);
+  border: 1px solid rgba(200, 16, 46, 0.35);
+  color: var(--rt-red-dark);
+  border-radius: 2px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.rt-form-success {
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.rt-success-icon {
+  color: var(--rt-red);
+  margin: 0 auto 14px;
+}
+
+.rt-form-success h3 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.rt-success-ref {
+  display: inline-block;
+  padding: 5px 14px;
+  background: var(--rt-pink-light);
+  color: var(--rt-red);
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.rt-form-success p {
+  color: var(--rt-muted);
+  font-size: 0.94rem;
+  max-width: 440px;
+  margin: 0 auto 20px;
+}
+
+.rt-spin {
+  animation: rtSpin 0.9s linear infinite;
+}
+
+@keyframes rtSpin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 991px) {
+  .rt-contact {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .rt-form {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
