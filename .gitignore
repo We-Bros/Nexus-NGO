@@ -38,3 +38,7 @@ Thumbs.db
 .tempmediaStorage/
 .user_uploaded/
 scratch/
+
+# Local private reference PDFs (contain personal IDs)
+refernecespdf/
+referencespdf/

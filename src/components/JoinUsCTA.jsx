@@ -4,11 +4,11 @@ import './JoinUsCTA.css';
 
 export default function JoinUsCTA({ joinUs, org, onOpenInquiry }) {
   const credentials = [
-    `Reg. No: ${org?.registrationNo || 'U88900UP2026NPL250995'}`,
-    `Est. ${org?.established || '2018'}`,
-    'Equal Rights',
-    'Dignity for All',
-    'A Better Tomorrow'
+    org?.companyType || 'Section 8 Company',
+    `CIN: ${org?.registrationNo || 'U88900UP2026NPL250995'}`,
+    `PAN: ${org?.pan || 'AALCN9567B'}`,
+    `DARPAN ID: ${org?.darpanId || 'UP/2026/1213523'}`,
+    `80G URN: ${org?.tax80G || 'AALCN9567BF20261'}`
   ];
 
   return (

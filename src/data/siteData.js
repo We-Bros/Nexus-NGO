@@ -7,7 +7,13 @@ export const siteData = {
     quote: "\u201CHuman rights are not a privilege, but a right for everyone.\u201D",
     quoteAuthor: "United Nations Universal Declaration",
     established: "2018",
+    companyType: "Section 8 Company",
     registrationNo: "U88900UP2026NPL250995",
+    pan: "AALCN9567B",
+    darpanId: "UP/2026/1213523",
+    tax80G: "AALCN9567BF20261",
+    tax80GSection: "u/s 354(4) (Form No. 106)",
+    tax80GValidity: "TY 2026-27 to TY 2028-29",
     address: {
       flat: "Flat No. 12A01/B",
       building: "Tower-S-3, Rishab Cloud 9",
@@ -18,6 +24,9 @@ export const siteData = {
       pincode: "201010",
       country: "India",
       formatted: "Flat No. 12A01/B, Tower-S-3, Rishab Cloud 9, Sector-1, Vaishali, Ghaziabad, Uttar Pradesh \u2014 201010"
+    },
+    lucknowOffice: {
+      formatted: "285/111, Malviya Nagar, Naya Shiv Mandir Park, Aishbagh, Lucknow, Uttar Pradesh \u2014 226004"
     },
     contact: {
       phone: "+91 77050 05573",
@@ -170,6 +179,13 @@ export const siteData = {
       role: "Chairman & Co-Founder",
       bio: "Visionary leader driving the mission of equitable human rights access and grassroots empowerment across India.",
       accentColor: "#e49728"
+    },
+    {
+      name: "Raman Kesarwani",
+      initials: "RK",
+      role: "National President",
+      bio: "",
+      accentColor: "#c8102e"
     }
   ],
 

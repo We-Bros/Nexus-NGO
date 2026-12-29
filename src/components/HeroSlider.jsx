@@ -70,8 +70,9 @@ export default function HeroSlider({ slides, org, onOpenInquiry }) {
       <div className="rt-wrap rt-hero-content">
         <div className="rt-badges">
           <span><Check size={12} strokeWidth={3} /> {activeSlide.tag || 'NEXUS HUMAN RIGHTS'}</span>
-          <span><Check size={12} strokeWidth={3} /> Reg. No: {org?.registrationNo || 'U88900UP2026NPL250995'}</span>
-          <span><Check size={12} strokeWidth={3} /> Est. {org?.established || '2018'}</span>
+          <span><Check size={12} strokeWidth={3} /> {org?.companyType || 'Section 8 Company'}</span>
+          <span><Check size={12} strokeWidth={3} /> DARPAN: {org?.darpanId || 'UP/2026/1213523'}</span>
+          <span><Check size={12} strokeWidth={3} /> 80G Approved</span>
         </div>
 
         <h1 key={`h-${activeSlide.id}`} className="rt-hero-anim-h">

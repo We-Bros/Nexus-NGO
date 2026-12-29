@@ -122,7 +122,11 @@ export default function InquiryModal({ isOpen, onClose, initialType }) {
                 <div className="inquiry-office-info">
                   <div className="info-row">
                     <MapPin size={16} className="info-icon" />
-                    <span>Flat No. 12A01/B, Tower-S-3, Rishab Cloud 9, Sector-1, Vaishali, Ghaziabad, UP — 201010</span>
+                    <span><strong>Registered Office:</strong> Flat No. 12A01/B, Tower-S-3, Rishab Cloud 9, Sector-1, Vaishali, Ghaziabad, UP — 201010</span>
+                  </div>
+                  <div className="info-row">
+                    <MapPin size={16} className="info-icon" />
+                    <span><strong>Lucknow Office:</strong> 285/111, Malviya Nagar, Naya Shiv Mandir Park, Aishbagh, Lucknow, UP — 226004</span>
                   </div>
                   <div className="info-row">
                     <Phone size={16} className="info-icon" />
@@ -144,7 +148,11 @@ export default function InquiryModal({ isOpen, onClose, initialType }) {
                   </div>
                   <div className="info-row reg-no-row">
                     <ShieldCheck size={16} className="info-icon" />
-                    <span>Reg. No: <strong>U88900UP2026NPL250995</strong></span>
+                    <span>
+                      CIN: <strong>U88900UP2026NPL250995</strong><br />
+                      PAN: <strong>AALCN9567B</strong> · DARPAN: <strong>UP/2026/1213523</strong><br />
+                      80G URN: <strong>AALCN9567BF20261</strong>
+                    </span>
                   </div>
                 </div>
               </div>

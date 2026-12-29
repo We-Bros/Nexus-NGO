@@ -33,7 +33,7 @@ export default function FoundersSection({ founders }) {
 
               <h3>{founder.name}</h3>
               <div className="rt-founder-role">{founder.role}</div>
-              <p className="rt-founder-bio">{founder.bio}</p>
+              {founder.bio && <p className="rt-founder-bio">{founder.bio}</p>}
             </div>
           ))}
         </div>

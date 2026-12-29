@@ -63,6 +63,16 @@ export default function ContactSection({ org }) {
             </div>
           </div>
 
+          {org?.lucknowOffice?.formatted && (
+            <div className="rt-info-row">
+              <span className="rt-info-icon"><MapPin size={18} /></span>
+              <div>
+                <small>Lucknow Office</small>
+                <strong>{org.lucknowOffice.formatted}</strong>
+              </div>
+            </div>
+          )}
+
           <div className="rt-info-row">
             <span className="rt-info-icon"><Phone size={18} /></span>
             <div>
@@ -92,8 +102,12 @@ export default function ContactSection({ org }) {
           <div className="rt-info-row">
             <span className="rt-info-icon"><ShieldCheck size={18} /></span>
             <div>
-              <small>Registration Number</small>
-              <strong>{org?.registrationNo}</strong>
+              <small>Registrations &amp; Tax Exemption ({org?.companyType})</small>
+              <strong>
+                CIN: {org?.registrationNo} · PAN: {org?.pan}
+                <br />
+                DARPAN ID: {org?.darpanId} · 80G: {org?.tax80G}
+              </strong>
             </div>
           </div>
         </div>

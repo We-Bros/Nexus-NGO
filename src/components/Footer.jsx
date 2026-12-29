@@ -58,8 +58,14 @@ export default function Footer({ org }) {
             <h4>Contact</h4>
             <div className="ci">
               <MapPin size={15} />
-              <span>{org?.address?.formatted}</span>
+              <span><strong>Registered Office:</strong> {org?.address?.formatted}</span>
             </div>
+            {org?.lucknowOffice?.formatted && (
+              <div className="ci">
+                <MapPin size={15} />
+                <span><strong>Lucknow Office:</strong> {org.lucknowOffice.formatted}</span>
+              </div>
+            )}
             <div className="ci">
               <Phone size={15} />
               <a href="tel:+917705005573">{org?.contact?.phone}</a>
@@ -76,15 +82,15 @@ export default function Footer({ org }) {
             </div>
             <div className="ci">
               <ShieldCheck size={15} />
-              <span>Reg. No: {org?.registrationNo}</span>
+              <span>{org?.companyType} · DARPAN: {org?.darpanId}</span>
             </div>
           </div>
         </div>
 
-        {/* Bottom Registrations & Copyright Bar */}
+        {/* Bottom Registrations & Copyright Bar (industry-standard NGO compliance strip) */}
         <div className="regs">
           <span>
-            Reg. No: {org?.registrationNo} · Official Domain:{' '}
+            CIN {org?.registrationNo} · PAN {org?.pan} · 80G {org?.tax80G} · NGO Darpan {org?.darpanId} ·{' '}
             <a href={org?.contact?.website} target="_blank" rel="noopener noreferrer">
               {org?.contact?.domains}
             </a>

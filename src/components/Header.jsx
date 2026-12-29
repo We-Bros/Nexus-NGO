@@ -30,11 +30,11 @@ export default function Header({ navMenu, org, onOpenSearch, onOpenInquiry }) {
           <div className="rt-topbar-left">
             <span>
               <Landmark size={13} />
-              <span>Reg. No: {org?.registrationNo || 'U88900UP2026NPL250995'}</span>
+              <span>{org?.companyType || 'Section 8 Company'}</span>
             </span>
             <span>
               <ShieldCheck size={13} />
-              <span>{org?.tagline || 'Humanity Unites, Rights Empower'}</span>
+              <span>DARPAN ID: {org?.darpanId || 'UP/2026/1213523'}</span>
             </span>
           </div>
           <div className="rt-topbar-right">
@@ -171,8 +171,14 @@ export default function Header({ navMenu, org, onOpenSearch, onOpenInquiry }) {
           <div className="rt-mobile-contact">
             <h4>Registered Office</h4>
             <p>
-              Flat No. 12A01/B, Tower-S-3, Rishab Cloud 9, Sector-1, Vaishali, Ghaziabad, UP — 201010
+              {org?.address?.formatted}
             </p>
+            {org?.lucknowOffice?.formatted && (
+              <>
+                <h4 style={{ marginTop: '10px' }}>Lucknow Office</h4>
+                <p>{org.lucknowOffice.formatted}</p>
+              </>
+            )}
             <div className="rt-mobile-links">
               <a href="tel:+917705005573"><Phone size={14} /> +91 77050 05573</a>
               <a href="mailto:mail@nexushumanrightscoi.com"><Mail size={14} /> mail@nexushumanrightscoi.com</a>
@@ -181,7 +187,11 @@ export default function Header({ navMenu, org, onOpenSearch, onOpenInquiry }) {
               </a>
               <div className="rt-mobile-reg">
                 <ShieldCheck size={14} />
-                <span>Reg. No: <strong>U88900UP2026NPL250995</strong></span>
+                <span>CIN: <strong>{org?.registrationNo}</strong></span>
+              </div>
+              <div className="rt-mobile-reg">
+                <ShieldCheck size={14} />
+                <span>DARPAN: <strong>{org?.darpanId}</strong> · 80G: <strong>{org?.tax80G}</strong></span>
               </div>
             </div>
           </div>
