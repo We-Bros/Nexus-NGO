@@ -171,6 +171,10 @@ export default function Header({ navMenu, org, onOpenSearch, onOpenInquiry }) {
           <div className="rt-mobile-contact">
             <h4>Registered Office</h4>
             <p>
+              {org?.registeredOffice?.formatted || 'Ward 6, Kaushambi Sirathu, Sirathu, Kaushambi, Uttar Pradesh — 212217'}
+            </p>
+            <h4 style={{ marginTop: '10px' }}>Ghaziabad Office</h4>
+            <p>
               {org?.address?.formatted}
             </p>
             {org?.lucknowOffice?.formatted && (

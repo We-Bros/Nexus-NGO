@@ -25,6 +25,9 @@ export const siteData = {
       country: "India",
       formatted: "Flat No. 12A01/B, Tower-S-3, Rishab Cloud 9, Sector-1, Vaishali, Ghaziabad, Uttar Pradesh \u2014 201010"
     },
+    registeredOffice: {
+      formatted: "Ward 6, Kaushambi Sirathu, Sirathu, Kaushambi, Uttar Pradesh \u2014 212217"
+    },
     lucknowOffice: {
       formatted: "285/111, Malviya Nagar, Naya Shiv Mandir Park, Aishbagh, Lucknow, Uttar Pradesh \u2014 226004"
     },

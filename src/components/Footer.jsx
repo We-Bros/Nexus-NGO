@@ -56,9 +56,15 @@ export default function Footer({ org }) {
           {/* Column 4: Contact */}
           <div>
             <h4>Contact</h4>
+            {org?.registeredOffice?.formatted && (
+              <div className="ci">
+                <MapPin size={15} />
+                <span><strong>Registered Office:</strong> {org.registeredOffice.formatted}</span>
+              </div>
+            )}
             <div className="ci">
               <MapPin size={15} />
-              <span><strong>Registered Office:</strong> {org?.address?.formatted}</span>
+              <span><strong>Ghaziabad Office:</strong> {org?.address?.formatted}</span>
             </div>
             {org?.lucknowOffice?.formatted && (
               <div className="ci">

@@ -122,7 +122,11 @@ export default function InquiryModal({ isOpen, onClose, initialType }) {
                 <div className="inquiry-office-info">
                   <div className="info-row">
                     <MapPin size={16} className="info-icon" />
-                    <span><strong>Registered Office:</strong> Flat No. 12A01/B, Tower-S-3, Rishab Cloud 9, Sector-1, Vaishali, Ghaziabad, UP — 201010</span>
+                    <span><strong>Registered Office:</strong> Ward 6, Kaushambi Sirathu, Sirathu, Kaushambi, UP — 212217</span>
+                  </div>
+                  <div className="info-row">
+                    <MapPin size={16} className="info-icon" />
+                    <span><strong>Ghaziabad Office:</strong> Flat No. 12A01/B, Tower-S-3, Rishab Cloud 9, Sector-1, Vaishali, Ghaziabad, UP — 201010</span>
                   </div>
                   <div className="info-row">
                     <MapPin size={16} className="info-icon" />
