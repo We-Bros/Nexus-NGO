@@ -8,7 +8,7 @@
   margin-top: 40px;
 }
 
-.rt-plans > .rt-plan {
+.rt-plans>.rt-plan {
   flex: 0 1 calc((100% - 72px) / 4);
   min-width: 220px;
 }
@@ -87,13 +87,13 @@
 }
 
 @media (max-width: 991px) {
-  .rt-plans > .rt-plan {
+  .rt-plans>.rt-plan {
     flex: 0 1 calc((100% - 24px) / 2);
   }
 }
 
 @media (max-width: 640px) {
-  .rt-plans > .rt-plan {
+  .rt-plans>.rt-plan {
     flex: 1 1 100%;
     min-width: 0;
   }

@@ -171,18 +171,8 @@ export default function Header({ navMenu, org, onOpenSearch, onOpenInquiry }) {
           <div className="rt-mobile-contact">
             <h4>Registered Office</h4>
             <p>
-              {org?.registeredOffice?.formatted || 'Ward 6, Kaushambi Sirathu, Sirathu, Kaushambi, Uttar Pradesh — 212217'}
-            </p>
-            <h4 style={{ marginTop: '10px' }}>Ghaziabad Office</h4>
-            <p>
               {org?.address?.formatted}
             </p>
-            {org?.lucknowOffice?.formatted && (
-              <>
-                <h4 style={{ marginTop: '10px' }}>Lucknow Office</h4>
-                <p>{org.lucknowOffice.formatted}</p>
-              </>
-            )}
             <div className="rt-mobile-links">
               <a href="tel:+917705005573"><Phone size={14} /> +91 77050 05573</a>
               <a href="mailto:mail@nexushumanrightscoi.com"><Mail size={14} /> mail@nexushumanrightscoi.com</a>

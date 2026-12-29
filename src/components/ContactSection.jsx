@@ -55,33 +55,13 @@ export default function ContactSection({ org }) {
             Send us your grievance, legal query, team application, or general inquiry. Our team will get in touch with you promptly.
           </p>
 
-          {org?.registeredOffice?.formatted && (
-            <div className="rt-info-row">
-              <span className="rt-info-icon"><MapPin size={18} /></span>
-              <div>
-                <small>Registered Office (Kaushambi)</small>
-                <strong>{org.registeredOffice.formatted}</strong>
-              </div>
-            </div>
-          )}
-
           <div className="rt-info-row">
             <span className="rt-info-icon"><MapPin size={18} /></span>
             <div>
-              <small>Ghaziabad / NCR Office</small>
+              <small>Office Address</small>
               <strong>{org?.address?.formatted}</strong>
             </div>
           </div>
-
-          {org?.lucknowOffice?.formatted && (
-            <div className="rt-info-row">
-              <span className="rt-info-icon"><MapPin size={18} /></span>
-              <div>
-                <small>Lucknow Office</small>
-                <strong>{org.lucknowOffice.formatted}</strong>
-              </div>
-            </div>
-          )}
 
           <div className="rt-info-row">
             <span className="rt-info-icon"><Phone size={18} /></span>

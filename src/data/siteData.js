@@ -15,20 +15,13 @@ export const siteData = {
     tax80GSection: "u/s 354(4) (Form No. 106)",
     tax80GValidity: "TY 2026-27 to TY 2028-29",
     address: {
-      flat: "Flat No. 12A01/B",
-      building: "Tower-S-3, Rishab Cloud 9",
-      sector: "Sector-1, Vaishali",
-      city: "Ghaziabad",
-      district: "Ghaziabad",
+      houseNo: "285/111",
+      area: "Malviya Nagar, Naya Shiv Mandir Park, Aishbagh",
+      city: "Lucknow",
+      district: "Lucknow",
       state: "Uttar Pradesh",
-      pincode: "201010",
+      pincode: "226004",
       country: "India",
-      formatted: "Flat No. 12A01/B, Tower-S-3, Rishab Cloud 9, Sector-1, Vaishali, Ghaziabad, Uttar Pradesh \u2014 201010"
-    },
-    registeredOffice: {
-      formatted: "Ward 6, Kaushambi Sirathu, Sirathu, Kaushambi, Uttar Pradesh \u2014 212217"
-    },
-    lucknowOffice: {
       formatted: "285/111, Malviya Nagar, Naya Shiv Mandir Park, Aishbagh, Lucknow, Uttar Pradesh \u2014 226004"
     },
     contact: {
